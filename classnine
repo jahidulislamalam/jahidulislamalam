@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year Final Result</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        .result-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .result-data {
+            margin-bottom: 5px;
+        }
+
+        .error-message {
+            color: red;
+        }
+
+        #student-form {
+            margin-bottom: 20px;
+        }
+
+        #student-form label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        #student-form input {
+            width: 200px;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        #student-form button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Year Final Result</h1>
+
+    <form id="student-form">
+        <label for="student-id">Student ID:</label>
+        <input type="text" id="student-id" name="student-id" required>
+        <button type="button" onclick="displayResult()">Get Result</button>
+    </form>
+
+    <div id="result-area" class="result-container" style="display: none;">
+        <div class="result-title">Student Result</div>
+        <div id="result-details" class="result-data">
+            </div>
+    </div>
+
+    <script>
+        const studentData = {
+            "901": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "01",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 3.29
+  
+          },
+            "902": {
+                 Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "02",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "903": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "03",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "904": {
+               
+                gpa: 3.29
+          },
+            "905": {
+                 Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "04",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "906": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "06",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "907": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "07",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "908": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "08",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "909": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "09",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "910": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "04",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "911": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "04",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "912": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "12",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "913": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "13",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "914": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "14",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "915": {
+            Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "15",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+          },
+            "916": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "16",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "917": {
+              Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "17",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "918": {
+                 Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "18",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "919": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "19",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+          },
+            "920": {
+              Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "20",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "921": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "21",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "922": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "22",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "923": {
+             Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "23",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "924": {
+              Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "24",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+               
+              },
+            "925": {
+                 Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "25",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "926": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "26",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "927": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "27",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "928": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "928",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "929": {
+                Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "929",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "930": {
+                 Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "30",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "931": {
+                 Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "31",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "932": {
+               Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "932",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "933": {
+               Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "33",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            "934": {
+               Name: "Mir Sanjida Doha",
+                Group: "Science",
+                Roll: "34",
+                results: {
+                    "Bangla First Paper": "A-(66)",
+                    "Bangla Second Paper": "A(73)",
+                    "English": "A-(129)",
+                    "ICT": "A(34)",
+                    "Mathematics":"C(43)",
+                    "Physics": "C(49)",
+                    "Chemistry": "B(58)",
+                    "Biology": "A(77)",
+                    "BGS":"A-(68)",
+                   "Religion":"A(72)",
+                  "Higher Math/A.Stu":"A-(65)",
+                },
+                gpa: 4.92
+  
+          },
+            
+            
+            
+        };
+
+        function displayResult() {
+            const studentId = document.getElementById("student-id").value;
+            const resultArea = document.getElementById("result-area");
+            const resultDetails = document.getElementById("result-details");
+
+            if (studentData[studentId]) {
+                const student = studentData[studentId];
+                let resultHtml = `<p><strong>Name:</strong> ${student.Name}</p>`;
+                resultHtml += `<p><strong>Group:</strong> ${student.Group}</p>`;
+                  resultHtml += `<p><strong>Roll:</strong> ${student.Roll}</p>`;
+                resultHtml += "<p><strong>Results:</strong></p>";
+                for (const subject in student.results) {
+                    resultHtml += `<p>${subject}: ${student.results[subject]}</p>`;
+                }
+                resultHtml += `<p><strong>GPA:</strong> ${student.gpa}</p>`;
+
+               resultDetails.innerHTML = resultHtml;
+                resultArea.style.display = "block";
+            } else {
+                resultDetails.innerHTML = "<p class='error-message'>Student ID not found.</p>";
+                resultArea.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
